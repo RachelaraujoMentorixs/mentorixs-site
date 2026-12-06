@@ -55,6 +55,17 @@ def og_image(rel):
     return f'{BASE}/assets/img/og/{n}.png'
 
 
+# ---- 0. material gratuito: pagina da planilha e o arquivo para baixar ----
+import shutil
+if os.path.exists('planilha.html'):
+    d = os.path.join(SITE, 'pt/recursos/planilha-controle-prazos-sst')
+    os.makedirs(d, exist_ok=True)
+    shutil.copy('planilha.html', os.path.join(d, 'index.html'))
+if os.path.exists('controle-de-prazos-sst-mentorixs.xlsx'):
+    d = os.path.join(SITE, 'assets/downloads')
+    os.makedirs(d, exist_ok=True)
+    shutil.copy('controle-de-prazos-sst-mentorixs.xlsx', d)
+
 # ---- 1. pagina antiga EHS Corporate: redireciona para o EHS ----
 redirected = set()
 for rel in CORPORATE:
@@ -208,7 +219,7 @@ def apply_override(text, rel):
     return text
 
 
-BLOG_LI = '<li><a href="/pt/blog/">Blog</a></li>'
+BLOG_LI = '<li><a href="/pt/blog/">Blog</a></li><li><a href="/pt/recursos/planilha-controle-prazos-sst/">Planilha grátis de SST</a></li>'
 FOOT_RE = re.compile(r'(<li><a href="[^"]*pt/sobre/index\.html">Sobre a Mentorixs</a></li>)')
 
 sitemap_entries = []
