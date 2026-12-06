@@ -39,6 +39,14 @@ jobs:
           cp law.html _site/pt/sistemas/mentorixs-law/index.html
           mkdir -p _site/assets/img/og
           cp og-*.png _site/assets/img/og/
+          mkdir -p _site/pt/blog
+          cp blog-index.html _site/pt/blog/index.html
+          for f in blog-*.html; do
+            [ "$f" = "blog-index.html" ] && continue
+            slug="${f#blog-}"; slug="${slug%.html}"
+            mkdir -p "_site/pt/blog/$slug"
+            cp "$f" "_site/pt/blog/$slug/index.html"
+          done
       - name: Ajustes de SEO (sitemap, robots, canonical, hreflang)
         run: python3 seo.py _site
       - uses: actions/configure-pages@v5
