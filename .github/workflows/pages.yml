@@ -30,6 +30,11 @@ jobs:
           echo "www.mentorixs.com.br" > _site/CNAME
           touch _site/.nojekyll
           echo ".wa-float{width:60px!important;padding:0!important}.wa-float-text{display:none!important}.wa-float .wa-icon{width:32px;height:32px}" >> _site/assets/css/site.css
+      - name: Aplicar as páginas novas
+        run: |
+          mkdir -p _site/pt/sistemas/mentorixs-ehs
+          cp home.html _site/pt/index.html
+          cp ehs.html _site/pt/sistemas/mentorixs-ehs/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
