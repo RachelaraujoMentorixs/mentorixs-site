@@ -186,7 +186,7 @@ g('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_da
 function load(){if(window.__mxga)return;window.__mxga=1;var t=document.createElement('script');t.async=1;t.src='https://www.googletagmanager.com/gtag/js?id='+ID;document.head.appendChild(t);g('js',new Date());g('config',ID,{anonymize_ip:true});}
 function grant(){g('consent','update',{analytics_storage:'granted'});load();}
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a');if(!a||!window.__mxga)return;var h=a.getAttribute('href')||'',n=null;
-if(h.indexOf('wa.me')>-1)n='clique_whatsapp';else if(h.indexOf('cadastro?plano=free')>-1)n='clique_criar_conta_gratis';else if(h.indexOf('cadastro?plano=teste')>-1)n='clique_teste_7_dias';else if(h.indexOf('briefing')>-1||h.indexOf('desenvolvimento-personalizado')>-1)n='clique_briefing';
+if(h.indexOf('wa.me')>-1)n='clique_whatsapp';else if(h.indexOf('cadastro?plano=free')>-1)n='clique_criar_conta_gratis';else if(h.indexOf('cadastro?plano=teste')>-1)n='clique_teste_7_dias';else if(h.indexOf('briefing')>-1||h.indexOf('desenvolvimento-personalizado')>-1)n='clique_briefing';else if(h.indexOf('/assets/downloads/')>-1)n='download_planilha_sst';
 if(n)g('event',n,{link_url:h});});
 if(s==='granted'){grant();return}if(s==='denied'){return}
 function bar(){var d=document.createElement('div');d.id='mx-ck';d.setAttribute('role','dialog');d.setAttribute('aria-label','Cookies');
