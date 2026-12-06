@@ -35,6 +35,12 @@ jobs:
           mkdir -p _site/pt/sistemas/mentorixs-ehs
           cp home.html _site/pt/index.html
           cp ehs.html _site/pt/sistemas/mentorixs-ehs/index.html
+          mkdir -p _site/pt/sistemas/mentorixs-law
+          cp law.html _site/pt/sistemas/mentorixs-law/index.html
+          mkdir -p _site/assets/img/og
+          cp og-*.png _site/assets/img/og/
+      - name: Ajustes de SEO (sitemap, robots, canonical, hreflang)
+        run: python3 seo.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
