@@ -156,6 +156,10 @@ def jsonld(rel, text, canonical):
         g = [{'@type': 'Service', 'name': title, 'url': canonical, 'description': desc,
               'serviceType': 'Desenvolvimento de software sob medida', 'areaServed': 'BR',
               'provider': {'@id': BASE + '/#organizacao'}}, ORG]
+    elif r.startswith('pt/blog/') and r != 'pt/blog/index.html':
+        g = [{'@type': 'BlogPosting', 'headline': title.split(' | ')[0], 'description': desc,
+              'mainEntityOfPage': canonical, 'inLanguage': 'pt-BR', 'dateModified': TODAY,
+              'author': {'@id': BASE + '/#organizacao'}, 'publisher': {'@id': BASE + '/#organizacao'}}, ORG]
     else:
         g = [{'@type': 'WebPage', 'name': title, 'url': canonical, 'description': desc,
               'isPartOf': {'@id': BASE + '/#site'}, 'publisher': {'@id': BASE + '/#organizacao'}}]
@@ -181,10 +185,39 @@ d.querySelectorAll('button')[1].onclick=function(){try{localStorage.setItem(k,'d
 document.body.appendChild(d)}
 if(document.body)bar();else document.addEventListener('DOMContentLoaded',bar);})();</script>'''
 
+OVERRIDES = {
+ 'pt/index.html': ('Sistemas sob medida para empresas | Mentorixs',
+   'Desenvolvemos sistemas e aplicativos sob medida a partir dos processos da sua empresa. Ou assine um sistema pronto, como o Mentorixs EHS.'),
+ 'pt/sistemas/mentorixs-ehs/index.html': ('Sistema de gestão de SST para consultorias e clínicas',
+   'Controle prazos, clientes e ordens de serviço de SST em um só lugar. Comece grátis com EHS Check e Prazos.'),
+ 'pt/desenvolvimento-personalizado/index.html': ('Desenvolvimento de sistemas e aplicativos sob medida',
+   'Sistemas de gestão, portais, CRM, automações e integrações feitos para a sua operação. Conte o que você precisa.'),
+}
+
+
+def apply_override(text, rel):
+    if rel not in OVERRIDES:
+        return text
+    t, d = OVERRIDES[rel]
+    te, de = H.escape(t, quote=True), H.escape(d, quote=True)
+    text = re.sub(r'<title>.*?</title>', lambda m: '<title>' + te + '</title>', text, count=1, flags=re.S)
+    for pat, v in ((r'(<meta\s+name="description"\s+content=")[^"]*(")', de),
+                   (r'(<meta\s+property="og:description"\s+content=")[^"]*(")', de),
+                   (r'(<meta\s+property="og:title"\s+content=")[^"]*(")', te)):
+        text = re.sub(pat, lambda m, v=v: m.group(1) + v + m.group(2), text, count=1)
+    return text
+
+
+BLOG_LI = '<li><a href="/pt/blog/">Blog</a></li>'
+FOOT_RE = re.compile(r'(<li><a href="[^"]*pt/sobre/index\.html">Sobre a Mentorixs</a></li>)')
+
 sitemap_entries = []
 for rel in pages:
     full = os.path.join(SITE, rel)
     text = read(full)
+    text = apply_override(text, rel)
+    if rel.startswith('pt/') and '/pt/blog/' not in text.split('<footer',1)[-1]:
+        text = FOOT_RE.sub(lambda m: m.group(1) + BLOG_LI, text, count=1)
     canonical = BASE + clean_url(rel)
     alts = parse_alternates(text, rel)
     for pat in HEAD_STRIP:
